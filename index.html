@@ -7,6 +7,48 @@
   <meta name="description" content="Selene Maxillofacial & Dental Studio (drrichakomfs.in) in Jamshedpur, Jharkhand. Led by Dr. Richa Kumari (MDS, BDS), Specialist Oral & Maxillofacial Surgeon offering Dental Implants, Trauma Reconstruction, TMJ Care, and Facial Aesthetics." />
   <link rel="canonical" href="https://drrichakomfs.in/" />
 
+  <!-- Open Graph & WhatsApp / Social Link Preview Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Selene Maxillofacial & Dental Studio" />
+  <meta property="og:title" content="Selene Maxillofacial & Dental Studio | Dr. Richa Kumari (MDS, BDS)" />
+  <meta property="og:description" content="Specialist Oral & Maxillofacial Surgery, Dental Implants, Trauma Reconstruction, TMJ Care & Facial Aesthetics in Jamshedpur, Jharkhand." />
+  <meta property="og:url" content="https://drrichakomfs.in/" />
+  <meta property="og:image" content="https://drrichakomfs.in/dr%20Richa.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Selene Maxillofacial & Dental Studio | Dr. Richa Kumari (MDS, BDS)" />
+  <meta name="twitter:description" content="Specialist Oral & Maxillofacial Surgery, Dental Implants & Facial Aesthetics in Jamshedpur." />
+  <meta name="twitter:image" content="https://drrichakomfs.in/dr%20Richa.jpeg" />
+
+  <!-- Google MedicalClinic & Specialist Physician Structured Data (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalClinic",
+    "name": "Selene Maxillofacial & Dental Studio",
+    "url": "https://drrichakomfs.in",
+    "image": "https://drrichakomfs.in/dr%20Richa.jpeg",
+    "telephone": "+91-8697036313",
+    "email": "drrichakomfs@gmail.com",
+    "medicalSpecialty": ["OralSurgery", "Dentistry"],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Jamshedpur",
+      "addressRegion": "Jharkhand",
+      "addressCountry": "IN"
+    },
+    "founder": {
+      "@type": "Physician",
+      "name": "Dr. Richa Kumari",
+      "honorificSuffix": "MDS, BDS",
+      "jobTitle": "Specialist Oral & Maxillofacial Surgeon",
+      "alumniOf": [
+        "Dr. R. Ahmed Dental College & Hospital, Kolkata",
+        "Government Dental College & Hospital, Mumbai"
+      ]
+    }
+  }
+  </script>
+
   <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -340,7 +382,7 @@
                 src="dr Richa.jpeg"
                 alt="Dr. Richa Kumari, MDS, BDS — Specialist Oral & Maxillofacial Surgeon"
                 class="w-full h-full object-cover object-top"
-                onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='dr-richa.jpg';}else{this.classList.add('hidden');document.getElementById('hero-portrait-fallback').classList.remove('hidden');}"
+                onerror="if(!this.dataset.step){this.dataset.step='1';this.src='dr-richa.jpg';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='https://drricha20.github.io/selene-clinic/dr%20Richa.jpeg';}else if(this.dataset.step==='2'){this.dataset.step='3';this.src='https://drrichakomfs.in/dr%20Richa.jpeg';}else{this.classList.add('hidden');document.getElementById('hero-portrait-fallback').classList.remove('hidden');}"
               />
               <!-- Graceful Fallback if image file is not yet in the folder -->
               <div id="hero-portrait-fallback" class="hidden flex flex-col items-center justify-center text-center p-6">
@@ -617,7 +659,7 @@
                 src="dr Richa.jpeg"
                 alt="Dr. Richa Kumari — Specialist Oral & Maxillofacial Surgeon"
                 class="w-full h-full object-cover object-top"
-                onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='dr-richa.jpg';}else{this.classList.add('hidden');document.getElementById('doctor-portrait-placeholder').classList.remove('hidden');}"
+                onerror="if(!this.dataset.step){this.dataset.step='1';this.src='dr-richa.jpg';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='https://drricha20.github.io/selene-clinic/dr%20Richa.jpeg';}else if(this.dataset.step==='2'){this.dataset.step='3';this.src='https://drrichakomfs.in/dr%20Richa.jpeg';}else{this.classList.add('hidden');document.getElementById('doctor-portrait-placeholder').classList.remove('hidden');}"
               />
 
               <!-- Clean Vector Doctor Avatar Fallback -->
@@ -984,6 +1026,9 @@
           <p class="text-sm text-slate-500 mb-7">Fill in your details below — no advance payment required to enquire.</p>
 
           <form id="booking-form" class="space-y-5" novalidate>
+            <!-- Invisible Anti-Spam Honeypot Trap for Automated Bots -->
+            <input type="checkbox" id="botcheck" name="botcheck" class="hidden" style="display:none;" tabindex="-1" autocomplete="off" />
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
                 <label for="patient-name" class="block text-xs font-semibold uppercase tracking-wider text-midnight-900 mb-2">Full Name *</label>
@@ -1045,11 +1090,14 @@
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.312-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.281.5-.141.172-.297.375-.422.5-.141.141-.297.297-.125.594.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.312 2.375 1.469.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.5.219.578.344.078.125.078.734-.172 1.438z"/></svg>
                 Book via WhatsApp
               </button>
-              <button type="submit" id="btn-callback-book" class="inline-flex items-center justify-center gap-2 bg-midnight-900 hover:bg-midnight-800 text-moonlight-gold font-semibold text-sm px-6 py-4 rounded-full shadow-md transition-all">
-                Request Callback
+              <button type="submit" id="btn-callback-book" class="inline-flex items-center justify-center gap-2 bg-midnight-900 hover:bg-midnight-800 disabled:opacity-60 text-moonlight-gold font-semibold text-sm px-6 py-4 rounded-full shadow-md transition-all">
+                <span id="btn-callback-text">Request Callback</span>
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </button>
             </div>
+            <p class="text-[11px] text-slate-400 text-center pt-1">
+              Spam-protected &bull; Sends directly to Dr. Richa's clinic desk
+            </p>
           </form>
         </div>
 
@@ -1185,8 +1233,9 @@
 
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-moonlight-silver/60">
         <p>&copy; <span id="year"></span> Selene Maxillofacial &amp; Dental Studio (drrichakomfs.in) — Dr. Richa Kumari (MDS, BDS). All rights reserved.</p>
-        <div class="flex items-center gap-4">
+        <div class="flex flex-wrap items-center justify-center gap-4">
           <button type="button" onclick="openPrivacyModal()" class="hover:text-moonlight-gold underline transition-colors">Privacy Notice (DPDP)</button>
+          <button type="button" onclick="openDisclaimerModal()" class="hover:text-moonlight-gold underline transition-colors">Medical Disclaimer</button>
           <span>MSDC Reg. No. A-19825</span>
         </div>
       </div>
@@ -1206,7 +1255,7 @@
       </div>
       <h3 class="font-serif text-3xl font-semibold text-white mb-2">Request Received</h3>
       <p class="text-sm text-moonlight-silver/85 leading-relaxed mb-5">
-        Thank you, <span id="modal-name" class="text-white font-semibold"></span>. Your consultation request for <span id="modal-treatment" class="text-moonlight-gold"></span> has been noted.
+        Thank you, <span id="modal-name" class="text-white font-semibold"></span>. Your consultation request for <span id="modal-treatment" class="text-moonlight-gold"></span> has been sent directly to Dr. Richa's clinic desk.
       </p>
       <div class="bg-midnight-800 rounded-2xl p-4 border border-white/10 mb-6 text-xs space-y-1.5">
         <div class="text-moonlight-silver/70">Reference ID</div>
@@ -1254,6 +1303,25 @@
       </div>
       <button type="button" onclick="closePrivacyModal()" class="w-full py-3 rounded-full bg-moonlight-gold text-midnight-950 font-semibold text-sm">
         Close
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MEDICAL DISCLAIMER MODAL ==================== -->
+  <div id="disclaimer-modal" class="hidden fixed inset-0 z-50 bg-midnight-950/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-midnight-900 border border-white/15 text-white rounded-3xl max-w-lg w-full p-7 shadow-lunar-lg relative">
+      <button type="button" onclick="closeDisclaimerModal()" aria-label="Close disclaimer modal" class="absolute top-5 right-5 text-moonlight-silver hover:text-white">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <span class="text-xs uppercase tracking-[0.2em] text-moonlight-gold font-semibold">Clinical Information Notice</span>
+      <h3 class="font-serif text-3xl font-semibold text-white mt-1 mb-3">Medical Disclaimer</h3>
+      <div class="space-y-3 text-xs sm:text-sm text-moonlight-silver/85 leading-relaxed mb-6">
+        <p>The treatment descriptions and FAQs on <strong>drrichakomfs.in</strong> are provided solely for general patient awareness and educational guidance. They do not constitute a formal medical diagnosis or treatment guarantee.</p>
+        <p>Every surgical, implant, TMJ, and aesthetic procedure requires an in-person clinical evaluation and appropriate diagnostic imaging by <strong>Dr. Richa Kumari (MDS, BDS)</strong> before a personalised treatment plan is confirmed.</p>
+        <p>For urgent facial trauma or acute maxillofacial emergencies in Jamshedpur, please call <a href="tel:+918697036313" class="text-moonlight-gold underline">+91 86970 36313</a> directly.</p>
+      </div>
+      <button type="button" onclick="closeDisclaimerModal()" class="w-full py-3 rounded-full bg-moonlight-gold text-midnight-950 font-semibold text-sm">
+        Understood
       </button>
     </div>
   </div>
@@ -1306,23 +1374,24 @@
       }
 
       // 4. Treatment Category Filter Tabs
-      const filterBtns = document.querySelectorAll('.filter-btn');
+      const filterButtons = document.querySelectorAll('.filter-btn');
       const treatmentCards = document.querySelectorAll('.treatment-card');
 
-      filterBtns.forEach(btn => {
+      filterButtons.forEach(btn => {
         btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-filter');
+          const selected = btn.getAttribute('data-filter');
 
-          filterBtns.forEach(b => {
-            b.classList.remove('bg-midnight-900', 'text-white', 'shadow-sm');
+          filterButtons.forEach(b => {
+            b.classList.remove('active', 'bg-midnight-900', 'text-white', 'shadow-sm');
             b.classList.add('bg-white', 'text-midnight-900', 'border', 'border-slate-200');
           });
-          btn.classList.add('bg-midnight-900', 'text-white', 'shadow-sm');
+
+          btn.classList.add('active', 'bg-midnight-900', 'text-white', 'shadow-sm');
           btn.classList.remove('bg-white', 'text-midnight-900', 'border', 'border-slate-200');
 
           treatmentCards.forEach(card => {
             const category = card.getAttribute('data-category');
-            if (filter === 'all' || category === filter) {
+            if (selected === 'all' || category === selected) {
               card.classList.remove('hidden');
             } else {
               card.classList.add('hidden');
@@ -1331,7 +1400,7 @@
         });
       });
 
-      // 5. Credentials Tab Switcher
+      // 5. Academic & Clinical Credentials Tabs
       const credTabs = document.querySelectorAll('.cred-tab');
       const credPanels = document.querySelectorAll('.cred-panel');
 
@@ -1340,10 +1409,11 @@
           const target = tab.getAttribute('data-tab');
 
           credTabs.forEach(t => {
-            t.classList.remove('bg-midnight-900', 'text-white', 'shadow-sm', 'font-semibold');
+            t.classList.remove('active', 'bg-midnight-900', 'text-white', 'shadow-sm', 'font-semibold');
             t.classList.add('text-slate-600', 'font-medium');
           });
-          tab.classList.add('bg-midnight-900', 'text-white', 'shadow-sm', 'font-semibold');
+
+          tab.classList.add('active', 'bg-midnight-900', 'text-white', 'shadow-sm', 'font-semibold');
           tab.classList.remove('text-slate-600', 'font-medium');
 
           credPanels.forEach(panel => {
@@ -1356,12 +1426,22 @@
         });
       });
 
-      // 6. Interactive Before / After Comparison Slider
+      // 6. Interactive Before & After Comparison Slider
+      const baSlider = document.getElementById('ba-slider');
       const baRange = document.getElementById('ba-range');
       const baBeforeLayer = document.getElementById('ba-before-layer');
       const baHandle = document.getElementById('ba-handle');
 
+      function syncBeforeLayerWidth() {
+        if (baSlider && baBeforeLayer && baBeforeLayer.firstElementChild) {
+          baBeforeLayer.firstElementChild.style.width = `${baSlider.offsetWidth}px`;
+        }
+      }
+
       if (baRange && baBeforeLayer && baHandle) {
+        syncBeforeLayerWidth();
+        window.addEventListener('resize', syncBeforeLayerWidth);
+
         baRange.addEventListener('input', (e) => {
           const val = e.target.value;
           baBeforeLayer.style.width = `${val}%`;
@@ -1369,20 +1449,35 @@
         });
       }
 
-      // 8. FAQ Smooth Accordion
-      document.querySelectorAll('.faq-toggle').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const item = btn.closest('.faq-item');
+      // 7. Patient FAQs Accordion
+      document.querySelectorAll('.faq-toggle').forEach(toggle => {
+        toggle.addEventListener('click', () => {
+          const item = toggle.closest('.faq-item');
           const wasOpen = item.classList.contains('open');
+
           document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-          if (!wasOpen) item.classList.add('open');
+          if (!wasOpen) {
+            item.classList.add('open');
+          }
         });
       });
 
-      // 9. Booking Form Validation, WhatsApp Redirect & Callback Modal
+      // 8. Prevent selecting past dates in Appointment Date Picker
+      const dateInput = document.getElementById('patient-date');
+      if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+      }
+
+      // 9. Booking Form Validation, Anti-Spam, WhatsApp Redirect & Web3Forms Email Submission
+      const WEB3FORMS_KEY = '59100f43-ab23-48ba-a2f8-fd8788e956a1';
       const bookingForm = document.getElementById('booking-form');
       const whatsappBtn = document.getElementById('btn-whatsapp-book');
+      const callbackBtn = document.getElementById('btn-callback-book');
+      const callbackBtnText = document.getElementById('btn-callback-text');
       const formError = document.getElementById('form-error');
+      const formLoadedAt = Date.now();
+      let lastSubmissionTime = 0;
 
       function getFormValues() {
         return {
@@ -1392,21 +1487,47 @@
           date: document.getElementById('patient-date').value || 'Flexible',
           slot: document.getElementById('patient-slot').value,
           notes: document.getElementById('patient-notes').value.trim() || 'None',
-          consent: document.getElementById('dpdp-consent').checked
+          consent: document.getElementById('dpdp-consent').checked,
+          botcheck: document.getElementById('botcheck').checked
         };
       }
 
+      function showFormError(msg) {
+        formError.textContent = msg;
+        formError.classList.remove('hidden');
+      }
+
       function validateForm(values) {
-        if (!values.name || !values.phone) {
-          formError.textContent = 'Please enter both your full name and mobile number to continue.';
-          formError.classList.remove('hidden');
+        // 1. Silent bot honeypot & instant-fill check
+        if (values.botcheck || (Date.now() - formLoadedAt < 2000)) {
+          showFormError('Automated submission blocked. Please try again.');
           return false;
         }
+
+        // 2. Name & anti-link spam check
+        if (!values.name || values.name.length < 2) {
+          showFormError('Please enter your full name to continue.');
+          return false;
+        }
+        const urlPattern = /(https?:\/\/|www\.|\.com\/|\.net\/|\.ru\/)/i;
+        if (urlPattern.test(values.name) || urlPattern.test(values.notes)) {
+          showFormError('Links or website URLs are not allowed in the enquiry fields.');
+          return false;
+        }
+
+        // 3. Phone number validation (must have at least 10 digits & not be dummy repeated digits)
+        const digitsOnly = values.phone.replace(/\D/g, '');
+        if (digitsOnly.length < 10 || digitsOnly.length > 13 || /^(\d)\1{9,}$/.test(digitsOnly) || digitsOnly === '1234567890') {
+          showFormError('Please enter a valid 10-digit mobile number so our clinic can reach you.');
+          return false;
+        }
+
+        // 4. DPDP explicit consent check
         if (!values.consent) {
-          formError.textContent = 'Please tick the consent box so we can contact you regarding your appointment.';
-          formError.classList.remove('hidden');
+          showFormError('Please tick the consent box so we can contact you regarding your appointment.');
           return false;
         }
+
         formError.classList.add('hidden');
         return true;
       }
@@ -1421,17 +1542,62 @@
       }
 
       if (bookingForm) {
-        bookingForm.addEventListener('submit', (e) => {
+        bookingForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           const v = getFormValues();
           if (!validateForm(v)) return;
 
+          // 60-second anti-flood cooldown between email requests
+          if (Date.now() - lastSubmissionTime < 60000) {
+            showFormError('Your request was already sent. Please wait a minute before submitting again, or tap "Book via WhatsApp" for instant chat.');
+            return;
+          }
+
           const refId = 'SEL-' + Math.floor(1000 + Math.random() * 9000);
-          document.getElementById('modal-name').textContent = v.name;
-          document.getElementById('modal-treatment').textContent = v.treatment;
-          document.getElementById('modal-ref').textContent = refId;
-          document.getElementById('confirmation-modal').classList.remove('hidden');
-          bookingForm.reset();
+          callbackBtn.disabled = true;
+          if (callbackBtnText) callbackBtnText.textContent = 'Sending Request...';
+
+          try {
+            const response = await fetch('https://api.web3forms.com/submit', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+              },
+              body: JSON.stringify({
+                access_key: WEB3FORMS_KEY,
+                subject: `New Appointment (${refId}): ${v.name} — Selene Clinic`,
+                from_name: 'Selene Clinic Website (drrichakomfs.in)',
+                reference_id: refId,
+                patient_name: v.name,
+                mobile_number: v.phone,
+                treatment: v.treatment,
+                preferred_date: v.date,
+                preferred_slot: v.slot,
+                notes: v.notes,
+                dpdp_consent: 'Confirmed by patient',
+                botcheck: ''
+              })
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+              lastSubmissionTime = Date.now();
+              document.getElementById('modal-name').textContent = v.name;
+              document.getElementById('modal-treatment').textContent = v.treatment;
+              document.getElementById('modal-ref').textContent = refId;
+              document.getElementById('confirmation-modal').classList.remove('hidden');
+              bookingForm.reset();
+            } else {
+              showFormError('We could not send the email right now. Please tap the green "Book via WhatsApp" button or call +91 86970 36313 directly.');
+            }
+          } catch (err) {
+            showFormError('Network connection issue. Please tap the green "Book via WhatsApp" button or call +91 86970 36313 directly.');
+          } finally {
+            callbackBtn.disabled = false;
+            if (callbackBtnText) callbackBtnText.textContent = 'Request Callback';
+          }
         });
       }
     });
@@ -1466,6 +1632,14 @@
 
     function closePrivacyModal() {
       document.getElementById('privacy-modal').classList.add('hidden');
+    }
+
+    function openDisclaimerModal() {
+      document.getElementById('disclaimer-modal').classList.remove('hidden');
+    }
+
+    function closeDisclaimerModal() {
+      document.getElementById('disclaimer-modal').classList.add('hidden');
     }
   </script>
 </body>
