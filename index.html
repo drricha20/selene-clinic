@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selene Maxillofacial &amp; Dental Studio | Dr. Richa Kumari (MDS, BDS) — Jamshedpur</title>
+  <meta name="description" content="Selene Maxillofacial & Dental Studio (drrichakomfs.in) in Jamshedpur, Jharkhand. Led by Dr. Richa Kumari (MDS, BDS), Specialist Oral & Maxillofacial Surgeon offering Dental Implants, Trauma Reconstruction, TMJ Care, and Facial Aesthetics." />
+  <link rel="canonical" href="https://drrichakomfs.in/" />
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: {
+              950: '#070D1F',
+              900: '#0B132B',
+              800: '#131E3A',
+              700: '#1C2A4F',
+            },
+            moonstone: '#F9FAFC',
+            silvermist: '#EEF1F7',
+            moonlight: {
+              gold: '#D4B47C',
+              goldLight: '#E8D2A6',
+              silver: '#C7D2E5',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'lunar': '0 10px 40px -10px rgba(11, 19, 43, 0.12)',
+            'lunar-lg': '0 20px 60px -15px rgba(11, 19, 43, 0.22)',
+            'gold-glow': '0 0 30px rgba(212, 180, 124, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base Typography & Smoothness */
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #F9FAFC;
+      color: #0B132B;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Subtle Twinkling Starlight Backdrop */
+    .starfield {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      background: #ffffff;
+      border-radius: 50%;
+      opacity: 0.2;
+      animation: twinkle var(--duration, 4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.15; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.35); }
+    }
+
+    /* Gentle Floating Crescent Animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 8s ease-in-out infinite;
+    }
+
+    /* Lunar Radial Glow */
+    .lunar-glow {
+      background: radial-gradient(circle at 75% 30%, rgba(212, 180, 124, 0.16) 0%, rgba(199, 210, 229, 0.06) 35%, rgba(11, 19, 43, 0) 70%);
+    }
+
+    /* Glassmorphic Header */
+    .glass-nav {
+      background: rgba(11, 19, 43, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(199, 210, 229, 0.12);
+    }
+
+    /* FAQ Accordion Transition */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.35s ease;
+      opacity: 0;
+    }
+
+    .faq-item.open .faq-content {
+      max-height: 360px;
+      opacity: 1;
+    }
+
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Before/After Comparison Slider */
+    .ba-container {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .ba-after-wrapper {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      width: 50%;
+    }
+
+    .ba-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #D4B47C;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .ba-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background: #0B132B;
+      border: 2px solid #D4B47C;
+      color: #D4B47C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .ba-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 20;
+    }
+
+    /* Subtle Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B132B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2C3E6B;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4B47C;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-moonlight-gold/30 selection:text-midnight-900">
+
+  <!-- ==================== STICKY GLASSMORPHIC NAVIGATION ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 glass-nav transition-all duration-300">
+    <!-- Opening Soon Slim Announcement Bar -->
+    <div class="bg-midnight-950/95 border-b border-moonlight-gold/25 py-2 px-4 text-center">
+      <p class="text-[11px] sm:text-xs text-moonlight-goldLight tracking-wide font-medium">
+        New Specialist Clinic Opening Soon in Jamshedpur &bull; Currently Consulting at Dental Zone &amp; By Prior Appointment
+      </p>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-full bg-midnight-800 border border-moonlight-gold/40 flex items-center justify-center shadow-gold-glow group-hover:border-moonlight-gold transition-colors">
+            <!-- Custom Crescent Moon & Subtle Sparkle SVG -->
+            <svg class="w-5 h-5 text-moonlight-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor" fill-opacity="0.18"/>
+              <path d="M17.5 4.5l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5.5-1.5z" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-serif text-xl sm:text-2xl tracking-[0.22em] text-white font-semibold leading-none">SELENE</span>
+            <span class="text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-moonlight-silver/80 mt-1">Maxillofacial &amp; Dental Studio | Jamshedpur</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-moonlight-silver/90">
+          <a href="#treatments" class="hover:text-moonlight-gold transition-colors">Treatments</a>
+          <a href="#doctor" class="hover:text-moonlight-gold transition-colors">Dr. Richa</a>
+          <a href="#credentials" class="hover:text-moonlight-gold transition-colors">Credentials</a>
+          <a href="#gallery" class="hover:text-moonlight-gold transition-colors">Gallery</a>
+          <a href="#faqs" class="hover:text-moonlight-gold transition-colors">FAQs</a>
+          <a href="#book" class="hover:text-moonlight-gold transition-colors">Book Visit</a>
+        </nav>
+
+        <!-- Desktop Action Buttons -->
+        <div class="hidden md:flex items-center gap-3">
+          <a href="tel:+918697036313" class="inline-flex items-center gap-2 text-xs font-medium text-moonlight-silver hover:text-white px-3 py-2 rounded-full border border-white/15 hover:border-moonlight-gold/50 transition-all">
+            <svg class="w-3.5 h-3.5 text-moonlight-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +91 86970 36313
+          </a>
+          <a href="#book" class="inline-flex items-center gap-2 bg-moonlight-gold hover:bg-moonlight-goldLight text-midnight-950 text-xs font-semibold tracking-wide px-5 py-2.5 rounded-full shadow-gold-glow transition-all">
+            Book Consultation
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl text-moonlight-silver hover:text-white hover:bg-white/10 transition-colors">
+          <svg id="menu-icon-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-midnight-900/98 border-t border-white/10 px-4 pt-3 pb-6 space-y-2">
+      <a href="#treatments" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm text-moonlight-silver hover:bg-white/5 hover:text-moonlight-gold">Treatments</a>
+      <a href="#doctor" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm text-moonlight-silver hover:bg-white/5 hover:text-moonlight-gold">Dr. Richa Kumari</a>
+      <a href="#credentials" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm text-moonlight-silver hover:bg-white/5 hover:text-moonlight-gold">Credentials &amp; Research</a>
+      <a href="#gallery" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm text-moonlight-silver hover:bg-white/5 hover:text-moonlight-gold">Clinic Gallery</a>
+      <a href="#faqs" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm text-moonlight-silver hover:bg-white/5 hover:text-moonlight-gold">Patient FAQs</a>
+      <a href="#book" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm text-moonlight-silver hover:bg-white/5 hover:text-moonlight-gold">Book Visit</a>
+      <div class="pt-3 flex flex-col sm:flex-row gap-3 px-2">
+        <a href="tel:+918697036313" class="flex-1 text-center py-3 rounded-full border border-white/20 text-white text-sm font-medium">Call +91 86970 36313</a>
+        <a href="#book" class="mobile-nav-link flex-1 text-center py-3 rounded-full bg-moonlight-gold text-midnight-950 text-sm font-semibold">Book Consultation</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="relative bg-midnight-900 text-white pt-40 pb-20 lg:pt-48 lg:pb-24 overflow-hidden">
+    <!-- Subtle Starlight Layer (populated by JS) -->
+    <div id="starfield" class="starfield" aria-hidden="true"></div>
+    <!-- Soft Lunar Glow Overlay -->
+    <div class="absolute inset-0 lunar-glow pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Decorative Glowing Crescent Moon Backdrop (Right Side) -->
+    <div class="hidden md:block absolute right-[-4%] lg:right-[4%] top-28 w-[340px] h-[340px] lg:w-[440px] lg:h-[440px] pointer-events-none opacity-90 animate-float-slow" aria-hidden="true">
+      <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+        <defs>
+          <radialGradient id="moonHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#D4B47C" stop-opacity="0.22"/>
+            <stop offset="60%" stop-color="#C7D2E5" stop-opacity="0.06"/>
+            <stop offset="100%" stop-color="#0B132B" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="crescentGrad" x1="80" y1="60" x2="310" y2="340" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F5E6C8"/>
+            <stop offset="50%" stop-color="#D4B47C"/>
+            <stop offset="100%" stop-color="#8C7347"/>
+          </linearGradient>
+        </defs>
+        <circle cx="200" cy="200" r="190" fill="url(#moonHalo)"/>
+        <circle cx="200" cy="200" r="142" stroke="#C7D2E5" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4 6"/>
+        <path d="M235 88C173.144 88 123 138.144 123 200C123 261.856 173.144 312 235 312C258.4 312 280.12 304.82 298.1 292.54C284.12 296.4 269.38 298.48 254.15 298.48C199.18 298.48 154.62 253.92 154.62 198.95C154.62 143.98 199.18 99.42 254.15 99.42C269.38 99.42 284.12 101.5 298.1 105.36C280.12 93.08 258.4 88 235 88Z" fill="url(#crescentGrad)" fill-opacity="0.88"/>
+        <!-- Subtle orbital stars -->
+        <circle cx="288" cy="148" r="2.5" fill="#F5E6C8" opacity="0.9"/>
+        <circle cx="315" cy="182" r="1.5" fill="#C7D2E5" opacity="0.7"/>
+        <circle cx="272" cy="235" r="2" fill="#D4B47C" opacity="0.8"/>
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-14">
+        <!-- Hero Left: Headline & CTAs -->
+        <div class="lg:col-span-7">
+          <!-- Eyebrow Badge -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-moonlight-gold/30 text-moonlight-goldLight text-xs sm:text-sm font-medium tracking-wide mb-7">
+            <span class="w-2 h-2 rounded-full bg-moonlight-gold animate-pulse"></span>
+            Coming Soon to Jamshedpur, Jharkhand &bull; drrichakomfs.in
+          </div>
+
+          <!-- Main Headline -->
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-medium tracking-tight leading-[1.08] text-white mb-6">
+            Precision surgery.<br />
+            Gentle care.<br />
+            <span class="italic text-moonlight-gold font-normal">Faces restored with grace.</span>
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="text-base sm:text-lg text-moonlight-silver/90 leading-relaxed max-w-2xl mb-10 font-light">
+            Led by <strong class="text-white font-medium">Dr. Richa Kumari (MDS, BDS)</strong> — Specialist Oral &amp; Maxillofacial Surgeon bringing over a decade of tertiary-care expertise in dental implants, maxillofacial trauma, TMJ care, and facial aesthetics to Jamshedpur.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <a href="#book" class="inline-flex items-center justify-center gap-2.5 bg-moonlight-gold hover:bg-moonlight-goldLight text-midnight-950 font-semibold text-sm sm:text-base px-8 py-4 rounded-full shadow-gold-glow transition-all">
+              Book a Consultation
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="tel:+918697036313" class="inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-medium text-sm sm:text-base px-8 py-4 rounded-full backdrop-blur-sm transition-all">
+              <svg class="w-4 h-4 text-moonlight-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Call +91 86970 36313
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Right: Official Doctor Portrait Showcase Card -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-sm lg:max-w-md bg-midnight-800/80 border border-moonlight-gold/40 rounded-3xl p-4 shadow-lunar-lg backdrop-blur-md">
+            <div class="relative rounded-2xl overflow-hidden bg-midnight-950 aspect-[4/5] border border-moonlight-gold/25 flex items-center justify-center">
+              <img
+                id="hero-portrait-img"
+                src="dr Richa.jpeg"
+                alt="Dr. Richa Kumari, MDS, BDS — Specialist Oral & Maxillofacial Surgeon"
+                class="w-full h-full object-cover object-top"
+                onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='dr-richa.jpg';}else{this.classList.add('hidden');document.getElementById('hero-portrait-fallback').classList.remove('hidden');}"
+              />
+              <!-- Graceful Fallback if image file is not yet in the folder -->
+              <div id="hero-portrait-fallback" class="hidden flex flex-col items-center justify-center text-center p-6">
+                <div class="w-24 h-24 rounded-full bg-midnight-900 border-2 border-moonlight-gold/50 flex items-center justify-center mb-4">
+                  <svg class="w-12 h-12 text-moonlight-gold/80" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="32" cy="22" r="10"/>
+                    <path d="M14 54c0-9.941 8.059-18 18-18s18 8.059 18 18" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <span class="font-serif text-2xl text-white">Dr. Richa Kumari</span>
+                <span class="text-xs text-moonlight-gold uppercase tracking-widest mt-1">MDS, BDS</span>
+              </div>
+
+              <!-- Subtle Bottom Nameplate Overlay -->
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-midnight-950/95 via-midnight-950/70 to-transparent p-5 pt-12">
+                <div class="font-serif text-2xl font-semibold text-white leading-tight">Dr. Richa Kumari</div>
+                <div class="text-xs text-moonlight-gold tracking-wide uppercase mt-0.5">MDS (OMFS), BDS &bull; Jamshedpur</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Stats Bar -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pt-8 border-t border-white/10">
+        <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-5 backdrop-blur-sm">
+          <div class="font-serif text-3xl sm:text-4xl font-semibold text-moonlight-gold">10+</div>
+          <div class="text-xs sm:text-sm text-moonlight-silver mt-1">Years Clinical Experience</div>
+        </div>
+        <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-5 backdrop-blur-sm">
+          <div class="font-serif text-3xl sm:text-4xl font-semibold text-moonlight-gold">5,000+</div>
+          <div class="text-xs sm:text-sm text-moonlight-silver mt-1">Surgical Procedures</div>
+        </div>
+        <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-5 backdrop-blur-sm">
+          <div class="font-serif text-3xl sm:text-4xl font-semibold text-moonlight-gold">500+</div>
+          <div class="text-xs sm:text-sm text-moonlight-silver mt-1">Complex Maxillofacial Cases</div>
+        </div>
+        <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-5 backdrop-blur-sm">
+          <div class="font-serif text-lg sm:text-xl font-semibold text-white leading-snug">MSDC Reg. <span class="text-moonlight-gold">A-19825</span></div>
+          <div class="text-xs text-moonlight-silver mt-1.5">Maharashtra State Dental Council</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SELENOPHILE CARE PHILOSOPHY (5 MOON PHASES) ==================== -->
+  <section class="py-20 lg:py-24 bg-moonstone border-b border-midnight-900/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-moonlight-gold">Our Care Philosophy</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-midnight-900 mt-3 mb-4">The Lunar Path to Renewal</h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          Inspired by the serene rhythm of lunar phases, every patient journey at Selene moves deliberately from clarity and calm planning to complete functional and aesthetic restoration.
+        </p>
+      </div>
+
+      <!-- 5-Step Horizontal Moon Phase Timeline -->
+      <div class="relative">
+        <!-- Connecting subtle line on desktop -->
+        <div class="hidden lg:block absolute top-10 left-[10%] right-[10%] h-px bg-gradient-to-r from-midnight-900/10 via-moonlight-gold/60 to-midnight-900/10" aria-hidden="true"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+          <!-- Phase 1: New Moon -->
+          <div class="relative bg-white rounded-2xl p-6 border border-slate-200/80 shadow-lunar hover:-translate-y-1 transition-transform text-center">
+            <div class="w-16 h-16 mx-auto rounded-full bg-midnight-900 flex items-center justify-center mb-5 shadow-md ring-4 ring-moonstone">
+              <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="13" fill="#131E3A" stroke="#D4B47C" stroke-width="1.5" stroke-dasharray="3 3"/>
+              </svg>
+            </div>
+            <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-moonlight-gold mb-1">Phase 01 &bull; New Moon</div>
+            <h3 class="font-serif text-xl font-semibold text-midnight-900 mb-2">Comprehensive Diagnosis</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Thorough clinical assessment, digital imaging, and calm, unhurried consultation.</p>
+          </div>
+
+          <!-- Phase 2: Waxing Crescent -->
+          <div class="relative bg-white rounded-2xl p-6 border border-slate-200/80 shadow-lunar hover:-translate-y-1 transition-transform text-center">
+            <div class="w-16 h-16 mx-auto rounded-full bg-midnight-900 flex items-center justify-center mb-5 shadow-md ring-4 ring-moonstone">
+              <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="13" fill="#131E3A" stroke="#C7D2E5" stroke-opacity="0.3"/>
+                <path d="M18 5C25.18 5 31 10.82 31 18C31 25.18 25.18 31 18 31C21.8 28.5 24 23.6 24 18C24 12.4 21.8 7.5 18 5Z" fill="#D4B47C"/>
+              </svg>
+            </div>
+            <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-moonlight-gold mb-1">Phase 02 &bull; Waxing Crescent</div>
+            <h3 class="font-serif text-xl font-semibold text-midnight-900 mb-2">Individualised Planning</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Tailored surgical, implant, and aesthetic roadmaps with transparent outcomes.</p>
+          </div>
+
+          <!-- Phase 3: First Quarter -->
+          <div class="relative bg-white rounded-2xl p-6 border border-slate-200/80 shadow-lunar hover:-translate-y-1 transition-transform text-center">
+            <div class="w-16 h-16 mx-auto rounded-full bg-midnight-900 flex items-center justify-center mb-5 shadow-md ring-4 ring-moonstone">
+              <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="13" fill="#131E3A" stroke="#C7D2E5" stroke-opacity="0.3"/>
+                <path d="M18 5A13 13 0 0 1 18 31V5Z" fill="#D4B47C"/>
+              </svg>
+            </div>
+            <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-moonlight-gold mb-1">Phase 03 &bull; First Quarter</div>
+            <h3 class="font-serif text-xl font-semibold text-midnight-900 mb-2">Precision Treatment</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Gentle, evidence-based surgical execution under strict hospital-grade sterilisation.</p>
+          </div>
+
+          <!-- Phase 4: Waxing Gibbous -->
+          <div class="relative bg-white rounded-2xl p-6 border border-slate-200/80 shadow-lunar hover:-translate-y-1 transition-transform text-center">
+            <div class="w-16 h-16 mx-auto rounded-full bg-midnight-900 flex items-center justify-center mb-5 shadow-md ring-4 ring-moonstone">
+              <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="13" fill="#D4B47C"/>
+                <path d="M18 5C10.82 5 5 10.82 5 18C5 25.18 10.82 31 18 31C14.2 28.5 12 23.6 12 18C12 12.4 14.2 7.5 18 5Z" fill="#131E3A"/>
+              </svg>
+            </div>
+            <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-moonlight-gold mb-1">Phase 04 &bull; Waxing Gibbous</div>
+            <h3 class="font-serif text-xl font-semibold text-midnight-900 mb-2">Structured Recovery</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Dedicated post-operative follow-up covering pain control, healing, and comfort.</p>
+          </div>
+
+          <!-- Phase 5: Full Moon -->
+          <div class="relative bg-white rounded-2xl p-6 border border-moonlight-gold/40 shadow-lunar hover:-translate-y-1 transition-transform text-center">
+            <div class="w-16 h-16 mx-auto rounded-full bg-midnight-900 flex items-center justify-center mb-5 shadow-gold-glow ring-4 ring-moonstone">
+              <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="13" fill="#E8D2A6"/>
+                <circle cx="18" cy="18" r="13" stroke="#D4B47C" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-moonlight-gold mb-1">Phase 05 &bull; Full Moon</div>
+            <h3 class="font-serif text-xl font-semibold text-midnight-900 mb-2">Restored Confidence</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Lasting oral function, balanced facial harmony, and natural, radiant confidence.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SPECIALISED TREATMENTS & SERVICES ==================== -->
+  <section id="treatments" class="py-20 lg:py-28 bg-silvermist">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div class="max-w-2xl">
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-midnight-700">Clinical Specialisations</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-midnight-900 mt-2">Specialised Treatments &amp; Services</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+            From routine wisdom tooth extractions to advanced zygomatic implants and complex facial reconstruction — delivered with specialist MDS precision in Jamshedpur.
+          </p>
+        </div>
+
+        <!-- Interactive Category Filter Tabs -->
+        <div id="treatment-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Treatment categories">
+          <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-midnight-900 text-white shadow-sm transition-all">All</button>
+          <button type="button" data-filter="surgery" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-midnight-900 border border-slate-200 hover:border-midnight-900/40 transition-all">Maxillofacial Surgery</button>
+          <button type="button" data-filter="implants" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-midnight-900 border border-slate-200 hover:border-midnight-900/40 transition-all">Advanced Implants</button>
+          <button type="button" data-filter="aesthetics" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-midnight-900 border border-slate-200 hover:border-midnight-900/40 transition-all">Facial Aesthetics</button>
+          <button type="button" data-filter="trauma" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-midnight-900 border border-slate-200 hover:border-midnight-900/40 transition-all">Oral &amp; TMJ Care</button>
+        </div>
+      </div>
+
+      <!-- Treatments Grid -->
+      <div id="treatments-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1: Dental Implantology -->
+        <article data-category="implants" class="treatment-card bg-white rounded-3xl p-7 border border-slate-200/80 shadow-lunar hover:shadow-lunar-lg hover:border-moonlight-gold/60 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-midnight-900 text-moonlight-gold flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M8 6h8l-1 5H9L8 6z"/><path d="M9.5 11v8a2.5 2.5 0 0 0 5 0v-8"/><path d="M9.5 14h5"/><path d="M9.5 17h5"/></svg>
+            </div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-moonlight-gold">Implants &amp; Rehab</span>
+            <h3 class="font-serif text-2xl font-semibold text-midnight-900 mt-1 mb-3">Dental Implantology &amp; Full-Mouth Rehab</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Single-tooth to full-arch rehabilitation, including <strong class="text-midnight-900 font-medium">Zygomatic, Pterygoid, Transnasal &amp; Multi-Unit Corticobasal Implants</strong> for patients with severe bone loss, alongside hard &amp; soft tissue augmentation.
+            </p>
+          </div>
+          <button type="button" onclick="selectTreatmentAndScroll('Dental Implantology & Full-Mouth Rehabilitation')" class="inline-flex items-center gap-2 text-sm font-semibold text-midnight-900 hover:text-moonlight-gold transition-colors pt-4 border-t border-slate-100 w-full text-left">
+            Enquire About This <span aria-hidden="true">&rarr;</span>
+          </button>
+        </article>
+
+        <!-- Card 2: Maxillofacial Trauma -->
+        <article data-category="trauma" class="treatment-card bg-white rounded-3xl p-7 border border-slate-200/80 shadow-lunar hover:shadow-lunar-lg hover:border-moonlight-gold/60 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-midnight-900 text-moonlight-gold flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+            </div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-moonlight-gold">Emergency &amp; Reconstruction</span>
+            <h3 class="font-serif text-2xl font-semibold text-midnight-900 mt-1 mb-3">Complex Maxillofacial Trauma &amp; Reconstruction</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Emergency stabilisation of facial bone injuries, jaw &amp; dental fractures, and post-traumatic facial reconstruction designed to restore natural symmetry, bite function, and aesthetics.
+            </p>
+          </div>
+          <button type="button" onclick="selectTreatmentAndScroll('Complex Maxillofacial Trauma & Reconstruction')" class="inline-flex items-center gap-2 text-sm font-semibold text-midnight-900 hover:text-moonlight-gold transition-colors pt-4 border-t border-slate-100 w-full text-left">
+            Enquire About This <span aria-hidden="true">&rarr;</span>
+          </button>
+        </article>
+
+        <!-- Card 3: Dentoalveolar & Minor Oral Surgery -->
+        <article data-category="surgery" class="treatment-card bg-white rounded-3xl p-7 border border-slate-200/80 shadow-lunar hover:shadow-lunar-lg hover:border-moonlight-gold/60 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-midnight-900 text-moonlight-gold flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-moonlight-gold">Oral Surgery</span>
+            <h3 class="font-serif text-2xl font-semibold text-midnight-900 mt-1 mb-3">Dentoalveolar &amp; Minor Oral Surgery</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Atraumatic removal of impacted wisdom teeth (third molars), complex tooth extractions, alveolar ridge procedures, and surgical management of odontogenic infections with minimal swelling.
+            </p>
+          </div>
+          <button type="button" onclick="selectTreatmentAndScroll('Dentoalveolar & Minor Oral Surgery (Wisdom Tooth)')" class="inline-flex items-center gap-2 text-sm font-semibold text-midnight-900 hover:text-moonlight-gold transition-colors pt-4 border-t border-slate-100 w-full text-left">
+            Enquire About This <span aria-hidden="true">&rarr;</span>
+          </button>
+        </article>
+
+        <!-- Card 4: TMJ Disorders & Orthognathic Surgery -->
+        <article data-category="trauma" class="treatment-card bg-white rounded-3xl p-7 border border-slate-200/80 shadow-lunar hover:shadow-lunar-lg hover:border-moonlight-gold/60 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-midnight-900 text-moonlight-gold flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M12 4v16"/><circle cx="12" cy="12" r="4"/></svg>
+            </div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-moonlight-gold">Trauma &amp; TMJ</span>
+            <h3 class="font-serif text-2xl font-semibold text-midnight-900 mt-1 mb-3">TMJ Disorders &amp; Orthognathic Surgery</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Comprehensive jaw joint evaluation for clicking, locking, or facial pain — offering both conservative and surgical TMJ care, plus multidisciplinary corrective jaw (orthognathic) planning.
+            </p>
+          </div>
+          <button type="button" onclick="selectTreatmentAndScroll('TMJ Disorders & Orthognathic Surgery')" class="inline-flex items-center gap-2 text-sm font-semibold text-midnight-900 hover:text-moonlight-gold transition-colors pt-4 border-t border-slate-100 w-full text-left">
+            Enquire About This <span aria-hidden="true">&rarr;</span>
+          </button>
+        </article>
+
+        <!-- Card 5: Maxillofacial Pathology -->
+        <article data-category="surgery" class="treatment-card bg-white rounded-3xl p-7 border border-slate-200/80 shadow-lunar hover:shadow-lunar-lg hover:border-moonlight-gold/60 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-midnight-900 text-moonlight-gold flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/></svg>
+            </div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-moonlight-gold">Oral Surgery &amp; Pathology</span>
+            <h3 class="font-serif text-2xl font-semibold text-midnight-900 mt-1 mb-3">Maxillofacial Pathology</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Accurate diagnosis, biopsy, and surgical management of oral and jaw cysts, benign tumours, and inflammatory maxillofacial lesions with structured long-term follow-up.
+            </p>
+          </div>
+          <button type="button" onclick="selectTreatmentAndScroll('Maxillofacial Pathology (Cysts & Lesions)')" class="inline-flex items-center gap-2 text-sm font-semibold text-midnight-900 hover:text-moonlight-gold transition-colors pt-4 border-t border-slate-100 w-full text-left">
+            Enquire About This <span aria-hidden="true">&rarr;</span>
+          </button>
+        </article>
+
+        <!-- Card 6: Facial Aesthetics & Clinical Cosmetology -->
+        <article data-category="aesthetics" class="treatment-card bg-white rounded-3xl p-7 border border-slate-200/80 shadow-lunar hover:shadow-lunar-lg hover:border-moonlight-gold/60 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-midnight-900 text-moonlight-gold flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-5 3.6 1.9 5.7L12 16.5 7.1 20l1.9-5.7-5-3.6 6.1-1.9L12 3z"/></svg>
+            </div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-moonlight-gold">Facial Aesthetics</span>
+            <h3 class="font-serif text-2xl font-semibold text-midnight-900 mt-1 mb-3">Facial Aesthetics &amp; Clinical Cosmetology</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Subtle, medically supervised facial rejuvenation and aesthetic enhancements backed by deep maxillofacial anatomical mastery and an <strong class="text-midnight-900 font-medium">International Fellowship (Hons) in Clinical Cosmetology</strong>.
+            </p>
+          </div>
+          <button type="button" onclick="selectTreatmentAndScroll('Facial Aesthetics & Clinical Cosmetology')" class="inline-flex items-center gap-2 text-sm font-semibold text-midnight-900 hover:text-moonlight-gold transition-colors pt-4 border-t border-slate-100 w-full text-left">
+            Enquire About This <span aria-hidden="true">&rarr;</span>
+          </button>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MEET DR. RICHA KUMARI & CREDENTIALS ==================== -->
+  <section id="doctor" class="py-20 lg:py-28 bg-moonstone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <!-- Left Column: Official Portrait & Quick Credentials Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-midnight-900 text-white rounded-3xl p-6 sm:p-8 shadow-lunar-lg border border-moonlight-gold/25">
+            <!-- Portrait Container -->
+            <div class="relative rounded-2xl overflow-hidden bg-midnight-800 border-2 border-moonlight-gold/40 aspect-[4/5] flex flex-col items-center justify-center mb-6">
+              <img
+                id="doctor-portrait-img"
+                src="dr Richa.jpeg"
+                alt="Dr. Richa Kumari — Specialist Oral & Maxillofacial Surgeon"
+                class="w-full h-full object-cover object-top"
+                onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='dr-richa.jpg';}else{this.classList.add('hidden');document.getElementById('doctor-portrait-placeholder').classList.remove('hidden');}"
+              />
+
+              <!-- Clean Vector Doctor Avatar Fallback -->
+              <div id="doctor-portrait-placeholder" class="hidden flex flex-col items-center justify-center text-center p-6">
+                <div class="w-28 h-28 rounded-full bg-midnight-900 border-2 border-moonlight-gold/50 flex items-center justify-center mb-4 shadow-gold-glow">
+                  <svg class="w-16 h-16 text-moonlight-gold/80" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="32" cy="22" r="10"/>
+                    <path d="M14 54c0-9.941 8.059-18 18-18s18 8.059 18 18" stroke-linecap="round"/>
+                    <path d="M26 42l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span class="font-serif text-2xl text-white">Dr. Richa Kumari</span>
+                <span class="text-xs text-moonlight-gold uppercase tracking-widest mt-1">MDS, BDS</span>
+                <p class="text-xs text-moonlight-silver/70 mt-2">Specialist Oral &amp; Maxillofacial Surgeon</p>
+              </div>
+            </div>
+
+            <!-- Quick Credentials Summary -->
+            <div class="space-y-3 text-sm">
+              <div class="flex items-center justify-between py-2 border-b border-white/10">
+                <span class="text-moonlight-silver/70">Qualification</span>
+                <span class="font-medium text-white">MDS (OMFS), BDS</span>
+              </div>
+              <div class="flex items-center justify-between py-2 border-b border-white/10">
+                <span class="text-moonlight-silver/70">MSDC Registration</span>
+                <span class="font-medium text-moonlight-gold">No. A-19825</span>
+              </div>
+              <div class="pt-2">
+                <a href="https://linkedin.com/in/richa-kumari-5480a2428" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-medium text-white transition-all">
+                  <svg class="w-4 h-4 text-moonlight-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                  View Verified LinkedIn Profile
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Bio & Personality Pillars -->
+        <div class="lg:col-span-7">
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-moonlight-gold">Meet Your Surgeon</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-midnight-900 mt-2 mb-3">Dr. Richa Kumari <span class="text-2xl sm:text-3xl font-normal text-slate-500">MDS, BDS</span></h2>
+          <p class="text-sm font-medium uppercase tracking-[0.14em] text-midnight-700 mb-6">Specialist Oral &amp; Maxillofacial Surgeon &bull; Jamshedpur</p>
+
+          <div class="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+            <p>
+              With over <strong class="text-midnight-900 font-semibold">10 years of clinical and surgical experience</strong> across premier government and private healthcare institutions, Dr. Richa Kumari is recognised for managing complex maxillofacial trauma, oral pathology, and advanced implant-based rehabilitation with a calm, detail-oriented approach.
+            </p>
+            <p>
+              Trained at two of India's most respected dental institutions — <strong class="text-midnight-900 font-medium">Government Dental College &amp; Hospital, Mumbai</strong> (BDS) and <strong class="text-midnight-900 font-medium">Dr. R. Ahmed Dental College &amp; Hospital, Kolkata</strong> (MDS) — she served six years as Senior Resident at <strong class="text-midnight-900 font-medium">MGM Medical College, Jamshedpur</strong> (including frontline COVID-19 care in East Singhbhum) and has practiced as an independent Specialist Surgeon at <strong class="text-midnight-900 font-medium">Apex Hospital, Jamshedpur</strong> since 2021.
+            </p>
+            <p>
+              Beyond the operatory, Dr. Richa is a dedicated clinical educator — having trained <strong class="text-midnight-900 font-medium">6 batches of Community Health Officers</strong> under the IGNOU program — and an active researcher with peer-reviewed publications and recent 2024–2025 international fellowships in zygomatic/pterygoid implantology, full-mouth rehabilitation, and clinical cosmetology.
+            </p>
+          </div>
+
+          <!-- Core Values / Personality Traits -->
+          <div class="flex flex-wrap gap-2.5 mt-7">
+            <span class="px-4 py-1.5 rounded-full bg-silvermist text-midnight-900 text-xs font-medium border border-slate-200">Compassionate</span>
+            <span class="px-4 py-1.5 rounded-full bg-silvermist text-midnight-900 text-xs font-medium border border-slate-200">Detail-Oriented</span>
+            <span class="px-4 py-1.5 rounded-full bg-silvermist text-midnight-900 text-xs font-medium border border-slate-200">Evidence-Based</span>
+            <span class="px-4 py-1.5 rounded-full bg-silvermist text-midnight-900 text-xs font-medium border border-slate-200">Collaborative</span>
+            <span class="px-4 py-1.5 rounded-full bg-silvermist text-midnight-900 text-xs font-medium border border-slate-200">Calm &amp; Confident</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== INTERACTIVE CREDENTIALS TABS ==================== -->
+      <div id="credentials" class="mt-16 pt-12 border-t border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <h3 class="font-serif text-3xl font-semibold text-midnight-900">Academic &amp; Clinical Credentials</h3>
+          <div class="inline-flex bg-silvermist p-1.5 rounded-2xl border border-slate-200/80 self-start sm:self-auto" role="tablist">
+            <button type="button" data-tab="journey" class="cred-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-midnight-900 text-white shadow-sm transition-all">Clinical Journey</button>
+            <button type="button" data-tab="education" class="cred-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-midnight-900 transition-all">Education &amp; Certifications</button>
+            <button type="button" data-tab="research" class="cred-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-midnight-900 transition-all">Publications &amp; Research</button>
+          </div>
+        </div>
+
+        <!-- Tab 1: Clinical Journey -->
+        <div id="tab-journey" class="cred-panel grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+            <span class="text-xs font-semibold text-moonlight-gold uppercase tracking-wider">2021 – Present</span>
+            <h4 class="font-serif text-xl font-semibold text-midnight-900 mt-1">Specialist Oral &amp; Maxillofacial Surgeon</h4>
+            <p class="text-xs font-medium text-slate-500 mb-3">Apex Hospital &amp; Private Attachments, Jamshedpur</p>
+            <p class="text-sm text-slate-600 leading-relaxed">Independent specialist managing complex maxillofacial trauma, zygomatic/pterygoid dental implants, TMJ disorders, cysts/tumours, orthognathic planning, and facial aesthetics.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+            <span class="text-xs font-semibold text-moonlight-gold uppercase tracking-wider">2015 – 2021</span>
+            <h4 class="font-serif text-xl font-semibold text-midnight-900 mt-1">Senior Resident — Oral &amp; Maxillofacial Surgery</h4>
+            <p class="text-xs font-medium text-slate-500 mb-3">MGM Medical College, Jamshedpur (Govt. of Jharkhand)</p>
+            <p class="text-sm text-slate-600 leading-relaxed">Led OPD and emergency maxillofacial trauma care, supervised junior residents, and served on the frontline COVID-19 care team in East Singhbhum district (2020–2021).</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+            <span class="text-xs font-semibold text-moonlight-gold uppercase tracking-wider">2018 – 2021</span>
+            <h4 class="font-serif text-xl font-semibold text-midnight-900 mt-1">Demonstrator — Community Health Officers Program</h4>
+            <p class="text-xs font-medium text-slate-500 mb-3">IGNOU, Jamshedpur, Jharkhand</p>
+            <p class="text-sm text-slate-600 leading-relaxed">Trained 6 batches of Community Health Officers in oral hygiene, preventive dental care, and community oral health practices.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+            <span class="text-xs font-semibold text-moonlight-gold uppercase tracking-wider">2010 – 2011</span>
+            <h4 class="font-serif text-xl font-semibold text-midnight-900 mt-1">Dental Surgeon — Private Practice</h4>
+            <p class="text-xs font-medium text-slate-500 mb-3">Mumbai, Maharashtra &amp; Bokaro Steel City, Jharkhand</p>
+            <p class="text-sm text-slate-600 leading-relaxed">Foundational clinical experience at Dr. Avanti Vartak Private Clinic (Mumbai) and Dr. Niket Choudhary Private Clinic (Bokaro Steel City).</p>
+          </div>
+        </div>
+
+        <!-- Tab 2: Education & 2024–2025 Certifications -->
+        <div id="tab-education" class="cred-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-midnight-900 text-white rounded-2xl p-6">
+              <span class="text-xs font-semibold text-moonlight-gold uppercase tracking-wider">2012 – 2015</span>
+              <h4 class="font-serif text-2xl font-semibold mt-1">M.D.S. Oral &amp; Maxillofacial Surgery</h4>
+              <p class="text-sm text-moonlight-silver mt-1">Dr. R. Ahmed Dental College &amp; Hospital, Kolkata</p>
+              <p class="text-xs text-moonlight-silver/80 mt-3 leading-relaxed">Assisted in 400+ major operations (Trauma, Cancer, Orthognathic, Pathology) and performed 500+ minor surgical procedures.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+              <span class="text-xs font-semibold text-moonlight-gold uppercase tracking-wider">2005 – 2009</span>
+              <h4 class="font-serif text-2xl font-semibold text-midnight-900 mt-1">B.D.S. (Bachelor of Dental Surgery)</h4>
+              <p class="text-sm text-slate-600 mt-1">Government Dental College &amp; Hospital, Mumbai</p>
+              <p class="text-xs text-slate-500 mt-2">Maharashtra State Dental Council Reg. No. A-19825</p>
+            </div>
+          </div>
+          <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+            <h4 class="font-serif text-2xl font-semibold text-midnight-900 mb-4">Advanced Fellowships &amp; Certifications</h4>
+            <ul class="space-y-3 text-sm text-slate-700">
+              <li class="flex items-start gap-3"><span class="text-xs font-semibold text-moonlight-gold bg-midnight-900 px-2.5 py-0.5 rounded-full shrink-0 mt-0.5">Jun 2025</span><span><strong>Basic Life Support (CPR &amp; AED)</strong> — American Heart Association</span></li>
+              <li class="flex items-start gap-3"><span class="text-xs font-semibold text-moonlight-gold bg-midnight-900 px-2.5 py-0.5 rounded-full shrink-0 mt-0.5">May 2025</span><span><strong>International Fellowship (Hons) in Clinical Cosmetology</strong></span></li>
+              <li class="flex items-start gap-3"><span class="text-xs font-semibold text-moonlight-gold bg-midnight-900 px-2.5 py-0.5 rounded-full shrink-0 mt-0.5">Feb 2025</span><span><strong>Prosthetic Master Full Mouth Rehabilitation</strong> — OSSTEM OIC</span></li>
+              <li class="flex items-start gap-3"><span class="text-xs font-semibold text-moonlight-gold bg-midnight-900 px-2.5 py-0.5 rounded-full shrink-0 mt-0.5">Jan 2025</span><span><strong>Advanced Implant Course: Hard &amp; Soft Tissue Augmentation</strong> — ICOI</span></li>
+              <li class="flex items-start gap-3"><span class="text-xs font-semibold text-moonlight-gold bg-midnight-900 px-2.5 py-0.5 rounded-full shrink-0 mt-0.5">Jul 2024</span><span><strong>3D Model &amp; Cadaver Workshop: Zygomatic, Pterygoid &amp; Transnasal Implants</strong></span></li>
+              <li class="flex items-start gap-3"><span class="text-xs font-semibold text-moonlight-gold bg-midnight-900 px-2.5 py-0.5 rounded-full shrink-0 mt-0.5">Apr 2024</span><span><strong>Immediate Functional Loading: Pterygoids, Zygoma &amp; Corticobasal Implants</strong></span></li>
+              <li class="flex items-start gap-3"><span class="text-xs font-semibold text-moonlight-gold bg-midnight-900 px-2.5 py-0.5 rounded-full shrink-0 mt-0.5">Nov 2014</span><span><strong>AOCMF Course:</strong> Principles in Craniomaxillofacial Fracture Management</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tab 3: Publications & Research -->
+        <div id="tab-research" class="cred-panel hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+            <h4 class="font-serif text-2xl font-semibold text-midnight-900 mb-4">Peer-Reviewed Publications (4)</h4>
+            <ul class="space-y-3.5 text-sm text-slate-600">
+              <li class="pb-3 border-b border-slate-100"><strong class="text-midnight-900">J Pharm Bioall Sci (2023):</strong> A Long Term Follow-up Study of the Reconstruction of the Oral Cavity at a Tertiary Care Center.</li>
+              <li class="pb-3 border-b border-slate-100"><strong class="text-midnight-900">J Pharm Bioallied Sci (2021):</strong> Evaluation of the Efficacy of Regional Anesthesia and Intramuscular Diclofenac in Postoperative Pain Management.</li>
+              <li class="pb-3 border-b border-slate-100"><strong class="text-midnight-900">J Res Adv Dent (2020):</strong> Efficacy of Tranexamic Acid on Intraoperative Blood Loss in Third Molar Surgery: A Split Mouth Randomized Study.</li>
+              <li><strong class="text-midnight-900">Journal of Critical Reviews (2020):</strong> Efficacy of Transdermal Patches in the Management of Postoperative Pain.</li>
+            </ul>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+            <h4 class="font-serif text-2xl font-semibold text-midnight-900 mb-4">Conference Papers (5)</h4>
+            <ul class="space-y-3.5 text-sm text-slate-600">
+              <li class="pb-3 border-b border-slate-100"><strong class="text-midnight-900">39th National AOMSI, Goa (2014):</strong> Closure of an Oro-Nasal Fistula using Anteriorly Based Tongue Flap.</li>
+              <li class="pb-3 border-b border-slate-100"><strong class="text-midnight-900">AOMSI West Bengal (2014):</strong> Not Every Large Tumour Is Ameloblastoma.</li>
+              <li class="pb-3 border-b border-slate-100"><strong class="text-midnight-900">18th Mid-Term AOMSI, Kerala (2014):</strong> Management of Pseudo-aneurysm of Internal Maxillary Artery Resulting from Trauma.</li>
+              <li class="pb-3 border-b border-slate-100"><strong class="text-midnight-900">1st Asian OMFS PG Convention (2013):</strong> Correction of Mandibular Deficiency in Post TMJ Ankylosis Release by Extra-oral Distractor.</li>
+              <li><strong class="text-midnight-900">37th National AOMSI (2012):</strong> Ossifying Fibroma of Maxilla.</li>
+            </ul>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+            <h4 class="font-serif text-2xl font-semibold text-midnight-900 mb-4">Workshops &amp; Masterclasses (4)</h4>
+            <ul class="space-y-3.5 text-sm text-slate-600">
+              <li class="pb-3 border-b border-slate-100"><strong class="text-midnight-900">Feb 2020 — Cuttack:</strong> 5th Workshop on Reconstruction in Maxillofacial Region, SCB Medical College.</li>
+              <li class="pb-3 border-b border-slate-100"><strong class="text-midnight-900">2019 — Chandigarh:</strong> Workshop on Complete Implant Prosthodontics.</li>
+              <li class="pb-3 border-b border-slate-100"><strong class="text-midnight-900">Feb 2014 — Jabalpur:</strong> 18th National Workshop on Maxillofacial Surgery.</li>
+              <li><strong class="text-midnight-900">Jan 2013 — Bangalore:</strong> Masterclass in Oral and Maxillofacial Surgery.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== CLINIC MEDIA & VIDEO SHOWCASE ==================== -->
+  <section id="gallery" class="py-20 lg:py-28 bg-midnight-900 text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-moonlight-gold">Inside Selene Studio</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white mt-2 mb-4">Clinic Media &amp; Smile Showcase</h2>
+        <p class="text-moonlight-silver/80 text-sm sm:text-base">
+          Dedicated media spaces ready for your real clinic walkthrough video, operatory suite photography, and clinical transformation cases.
+        </p>
+      </div>
+
+      <!-- 3-Column Bento Media Showcase -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Slot 1: Featured Video Walkthrough -->
+        <div class="bg-midnight-800 rounded-3xl border border-white/10 overflow-hidden flex flex-col justify-between group">
+          <div class="relative aspect-video bg-gradient-to-br from-midnight-950 via-midnight-800 to-midnight-700 flex flex-col items-center justify-center p-6 text-center">
+            <button type="button" onclick="openVideoModal()" aria-label="Preview Clinic Video Slot" class="w-16 h-16 rounded-full bg-moonlight-gold/95 hover:bg-moonlight-goldLight text-midnight-950 flex items-center justify-center shadow-gold-glow group-hover:scale-105 transition-transform mb-4">
+              <svg class="w-7 h-7 ml-1" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </button>
+            <span class="text-xs uppercase tracking-[0.18em] text-moonlight-gold font-semibold">Video Slot Ready</span>
+            <p class="font-serif text-2xl text-white mt-1">Clinic Walkthrough &amp; Meet Dr. Richa</p>
+          </div>
+          <div class="p-6">
+            <p class="text-xs sm:text-sm text-moonlight-silver/80 leading-relaxed">
+              Embed a 45–60 second YouTube or MP4 clinic tour and doctor welcome clip here to immediately reassure first-time patients.
+            </p>
+            <button type="button" onclick="openVideoModal()" class="mt-4 text-xs font-semibold text-moonlight-gold hover:underline">
+              How to add your video &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Slot 2: Sterilisation & Operatory Suite -->
+        <div class="bg-midnight-800 rounded-3xl border border-white/10 overflow-hidden flex flex-col justify-between">
+          <div class="relative aspect-video bg-gradient-to-br from-slate-800 via-midnight-800 to-midnight-950 flex flex-col items-center justify-center p-6 text-center">
+            <div class="w-14 h-14 rounded-2xl bg-white/5 border border-moonlight-gold/30 flex items-center justify-center mb-3">
+              <svg class="w-7 h-7 text-moonlight-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <span class="text-xs uppercase tracking-[0.18em] text-moonlight-gold font-semibold">Photo Gallery Slot</span>
+            <p class="font-serif text-2xl text-white mt-1">Sterilisation &amp; Operatory Suite</p>
+          </div>
+          <div class="p-6">
+            <p class="text-xs sm:text-sm text-moonlight-silver/80 leading-relaxed">
+              Showcase your Class-B autoclave sterilisation room, surgical dental chair, calm moonlit reception lounge, and digital imaging setup.
+            </p>
+            <div class="mt-4 flex items-center gap-2 text-xs text-moonlight-silver/60">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Hospital-grade infection control
+            </div>
+          </div>
+        </div>
+
+        <!-- Slot 3: Interactive Before / After Comparison Slider -->
+        <div class="bg-midnight-800 rounded-3xl border border-white/10 overflow-hidden flex flex-col justify-between">
+          <div class="ba-container aspect-video bg-midnight-950" id="ba-slider">
+            <!-- BEFORE Layer (Full Width) -->
+            <div class="absolute inset-0 bg-gradient-to-br from-slate-800 to-midnight-950 flex flex-col items-center justify-center p-6 text-center">
+              <span class="px-2.5 py-1 rounded-full bg-black/50 text-[10px] uppercase tracking-widest text-moonlight-silver border border-white/15 absolute top-3 right-3">After Restoration</span>
+              <svg class="w-12 h-12 text-moonlight-gold mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M8 14s1.5 2.5 4 2.5 4-2.5 4-2.5"/></svg>
+              <p class="font-serif text-xl text-moonlight-goldLight">Restored Function &amp; Harmony</p>
+              <p class="text-[11px] text-moonlight-silver/70 mt-1">Full-arch implant &amp; aesthetic balance</p>
+            </div>
+
+            <!-- AFTER/BEFORE Clipped Layer (Left Side) -->
+            <div class="ba-after-wrapper" id="ba-before-layer">
+              <div class="w-full h-full bg-gradient-to-br from-midnight-900 to-slate-900 flex flex-col items-center justify-center p-6 text-center" style="min-width: 320px;">
+                <span class="px-2.5 py-1 rounded-full bg-black/50 text-[10px] uppercase tracking-widest text-white/80 border border-white/15 absolute top-3 left-3">Before</span>
+                <svg class="w-12 h-12 text-slate-400 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                <p class="font-serif text-xl text-white">Pre-Treatment Case</p>
+                <p class="text-[11px] text-slate-400 mt-1">Drag slider to compare</p>
+              </div>
+            </div>
+
+            <!-- Handle -->
+            <div class="ba-handle" id="ba-handle">
+              <div class="ba-knob">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                <svg class="w-4 h-4 -ml-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+            </div>
+
+            <!-- Range Input for Mouse & Touch -->
+            <input type="range" min="5" max="95" value="50" id="ba-range" aria-label="Compare before and after" class="ba-range" />
+          </div>
+
+          <div class="p-6">
+            <p class="text-xs sm:text-sm text-moonlight-silver/80 leading-relaxed">
+              Interactive Before &amp; After comparison slider — drag left or right to preview how real implant, trauma, or smile cases will be displayed.
+            </p>
+            <p class="mt-2 text-[11px] text-moonlight-silver/60">
+              Clinical photography will only be published with explicit written patient consent.
+            </p>
+            <div class="mt-3 text-xs text-moonlight-gold font-medium">Interactive Demo Active &harr;</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== APPOINTMENT BOOKING & CONTACT SECTION ==================== -->
+  <section id="book" class="py-20 lg:py-28 bg-silvermist">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-midnight-700">Schedule Your Visit</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-midnight-900 mt-2 mb-3">Book a Consultation</h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Choose your preferred treatment and time slot below. Book instantly via WhatsApp or request a callback from Dr. Richa's team in Jamshedpur.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+        <!-- Left Column: Clinic Info & Jamshedpur Map -->
+        <div class="lg:col-span-5 bg-midnight-900 text-white rounded-3xl p-7 sm:p-9 shadow-lunar-lg flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif text-3xl font-semibold text-white mb-6">Clinic Details</h3>
+            <div class="space-y-5 text-sm">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-moonlight-gold shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-white">Location &amp; Consultations</div>
+                  <p class="text-moonlight-silver/85 mt-0.5">
+                    <strong class="text-moonlight-goldLight font-medium">New Studio:</strong> Opening Soon in Jamshedpur, Jharkhand <span class="text-xs text-moonlight-silver/70">(Exact address &amp; Google Maps pin coming shortly)</span>
+                  </p>
+                  <p class="text-moonlight-silver/85 mt-2">
+                    <strong class="text-white font-medium">Current Consultations:</strong> Dental Zone, Jamshedpur <span class="text-xs text-moonlight-silver/70">(By Appointment)</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-moonlight-gold shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-white">Phone &amp; WhatsApp</div>
+                  <a href="tel:+918697036313" class="text-moonlight-gold hover:underline block mt-0.5">+91 86970 36313</a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-moonlight-gold shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-white">Email &amp; Website</div>
+                  <a href="mailto:drrichakomfs@gmail.com" class="text-moonlight-silver/80 hover:text-moonlight-gold block mt-0.5">drrichakomfs@gmail.com</a>
+                  <a href="https://drrichakomfs.in" target="_blank" rel="noopener noreferrer" class="text-moonlight-gold hover:underline block mt-0.5 text-xs">drrichakomfs.in</a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-moonlight-gold shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-white">Clinic Hours</div>
+                  <p class="text-moonlight-silver/80 mt-0.5">Mon – Sat: 10:00 AM – 7:30 PM<br /><span class="text-xs text-moonlight-goldLight">Emergency Facial Trauma by prior call</span></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Modes -->
+            <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center gap-2 text-xs text-moonlight-silver/80">
+              <span class="font-semibold text-white mr-1">Accepted:</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/10">UPI</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/10">Credit / Debit Cards</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/10">Cash</span>
+            </div>
+          </div>
+
+          <!-- Google Maps Embed centered on Jamshedpur, Jharkhand -->
+          <div class="mt-7 rounded-2xl overflow-hidden border border-white/15 h-48">
+            <iframe
+              title="Jamshedpur, Jharkhand Map"
+              src="https://www.google.com/maps?q=Jamshedpur,Jharkhand,India&output=embed"
+              width="100%"
+              height="100%"
+              style="border:0; filter: grayscale(20%) contrast(1.05);"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Booking Form -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-10 border border-slate-200/80 shadow-lunar">
+          <h3 class="font-serif text-3xl font-semibold text-midnight-900 mb-2">Appointment Request</h3>
+          <p class="text-sm text-slate-500 mb-7">Fill in your details below — no advance payment required to enquire.</p>
+
+          <form id="booking-form" class="space-y-5" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="patient-name" class="block text-xs font-semibold uppercase tracking-wider text-midnight-900 mb-2">Full Name *</label>
+                <input id="patient-name" type="text" required placeholder="e.g., Ananya Sharma" class="w-full px-4 py-3.5 rounded-xl bg-moonstone border border-slate-200 text-sm text-midnight-900 focus:outline-none focus:border-moonlight-gold focus:ring-2 focus:ring-moonlight-gold/20 transition-all" />
+              </div>
+              <div>
+                <label for="patient-phone" class="block text-xs font-semibold uppercase tracking-wider text-midnight-900 mb-2">Mobile Number *</label>
+                <input id="patient-phone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3.5 rounded-xl bg-moonstone border border-slate-200 text-sm text-midnight-900 focus:outline-none focus:border-moonlight-gold focus:ring-2 focus:ring-moonlight-gold/20 transition-all" />
+              </div>
+            </div>
+
+            <div>
+              <label for="patient-treatment" class="block text-xs font-semibold uppercase tracking-wider text-midnight-900 mb-2">Treatment / Consultation Needed</label>
+              <select id="patient-treatment" class="w-full px-4 py-3.5 rounded-xl bg-moonstone border border-slate-200 text-sm text-midnight-900 focus:outline-none focus:border-moonlight-gold focus:ring-2 focus:ring-moonlight-gold/20 transition-all">
+                <option value="General Specialist Consultation">General Specialist Consultation</option>
+                <option value="Dental Implantology & Full-Mouth Rehabilitation">Dental Implantology &amp; Full-Mouth Rehabilitation</option>
+                <option value="Complex Maxillofacial Trauma & Reconstruction">Complex Maxillofacial Trauma &amp; Reconstruction</option>
+                <option value="Dentoalveolar & Minor Oral Surgery (Wisdom Tooth)">Dentoalveolar &amp; Minor Oral Surgery (Wisdom Tooth)</option>
+                <option value="TMJ Disorders & Orthognathic Surgery">TMJ Disorders &amp; Orthognathic Surgery</option>
+                <option value="Maxillofacial Pathology (Cysts & Lesions)">Maxillofacial Pathology (Cysts &amp; Lesions)</option>
+                <option value="Facial Aesthetics & Clinical Cosmetology">Facial Aesthetics &amp; Clinical Cosmetology</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="patient-date" class="block text-xs font-semibold uppercase tracking-wider text-midnight-900 mb-2">Preferred Date</label>
+                <input id="patient-date" type="date" class="w-full px-4 py-3.5 rounded-xl bg-moonstone border border-slate-200 text-sm text-midnight-900 focus:outline-none focus:border-moonlight-gold focus:ring-2 focus:ring-moonlight-gold/20 transition-all" />
+              </div>
+              <div>
+                <label for="patient-slot" class="block text-xs font-semibold uppercase tracking-wider text-midnight-900 mb-2">Preferred Time Slot</label>
+                <select id="patient-slot" class="w-full px-4 py-3.5 rounded-xl bg-moonstone border border-slate-200 text-sm text-midnight-900 focus:outline-none focus:border-moonlight-gold focus:ring-2 focus:ring-moonlight-gold/20 transition-all">
+                  <option value="Morning (10:00 AM – 1:00 PM)">Morning (10:00 AM – 1:00 PM)</option>
+                  <option value="Afternoon (1:00 PM – 4:30 PM)">Afternoon (1:00 PM – 4:30 PM)</option>
+                  <option value="Evening (4:30 PM – 7:30 PM)">Evening (4:30 PM – 7:30 PM)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="patient-notes" class="block text-xs font-semibold uppercase tracking-wider text-midnight-900 mb-2">Brief Symptoms or Notes (Optional)</label>
+              <textarea id="patient-notes" rows="3" placeholder="Share any pain, swelling, prior X-ray details, or questions..." class="w-full px-4 py-3.5 rounded-xl bg-moonstone border border-slate-200 text-sm text-midnight-900 focus:outline-none focus:border-moonlight-gold focus:ring-2 focus:ring-moonlight-gold/20 transition-all"></textarea>
+            </div>
+
+            <!-- DPDP Consent Checkbox (Unchecked by default) -->
+            <div class="flex items-start gap-3 pt-1">
+              <input id="dpdp-consent" type="checkbox" required class="mt-1 w-4 h-4 rounded border-slate-300 text-midnight-900 focus:ring-moonlight-gold shrink-0 cursor-pointer" />
+              <label for="dpdp-consent" class="text-xs text-slate-600 leading-relaxed cursor-pointer">
+                I consent to Selene Maxillofacial &amp; Dental Studio using my name, phone number, and enquiry details solely to contact me regarding my appointment. I understand I can withdraw consent or request deletion of my details anytime by emailing <a href="mailto:drrichakomfs@gmail.com" class="text-midnight-900 font-medium underline">drrichakomfs@gmail.com</a>.
+              </label>
+            </div>
+
+            <!-- Inline Validation Error Message Box -->
+            <div id="form-error" class="hidden px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
+
+            <!-- Dual Action Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <button type="button" id="btn-whatsapp-book" class="inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm px-6 py-4 rounded-full shadow-md transition-all">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.312-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.281.5-.141.172-.297.375-.422.5-.141.141-.297.297-.125.594.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.312 2.375 1.469.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.5.219.578.344.078.125.078.734-.172 1.438z"/></svg>
+                Book via WhatsApp
+              </button>
+              <button type="submit" id="btn-callback-book" class="inline-flex items-center justify-center gap-2 bg-midnight-900 hover:bg-midnight-800 text-moonlight-gold font-semibold text-sm px-6 py-4 rounded-full shadow-md transition-all">
+                Request Callback
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PATIENT FAQs ACCORDION ==================== -->
+  <section id="faqs" class="py-20 lg:py-24 bg-moonstone">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-moonlight-gold">Patient Guidance</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-midnight-900 mt-2">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="space-y-4">
+        <!-- FAQ 1 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4">
+            <span class="font-serif text-xl font-semibold text-midnight-900">Is wisdom tooth surgery painful, and how long is recovery?</span>
+            <svg class="faq-chevron w-5 h-5 text-moonlight-gold shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-sm text-slate-600 leading-relaxed">
+              Modern regional anaesthesia protocols and atraumatic surgical techniques keep the procedure comfortable. Most patients experience mild swelling for 2–3 days and return to routine activities within 3–5 days with our structured post-operative care plan.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4">
+            <span class="font-serif text-xl font-semibold text-midnight-900">Can I get dental implants if I have low jawbone density?</span>
+            <svg class="faq-chevron w-5 h-5 text-moonlight-gold shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-sm text-slate-600 leading-relaxed">
+              Yes. Dr. Richa Kumari has specialised training in hard &amp; soft tissue augmentation as well as Zygomatic, Pterygoid, Transnasal, and Corticobasal implants — designed specifically for patients with severe bone loss who were previously told they couldn't receive standard implants.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4">
+            <span class="font-serif text-xl font-semibold text-midnight-900">Do you handle emergency facial trauma or jaw fractures in Jamshedpur?</span>
+            <svg class="faq-chevron w-5 h-5 text-moonlight-gold shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-sm text-slate-600 leading-relaxed">
+              Yes. With over 500 complex maxillofacial cases managed across MGM Medical College and Apex Hospital, Dr. Richa provides emergency stabilisation and surgical reconstruction for facial injuries and jaw fractures. Please call +91 86970 36313 directly for urgent trauma cases.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4">
+            <span class="font-serif text-xl font-semibold text-midnight-900">What sterilisation and safety standards does the clinic follow?</span>
+            <svg class="faq-chevron w-5 h-5 text-moonlight-gold shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-sm text-slate-600 leading-relaxed">
+              Every surgical instrument undergoes multi-stage ultrasonic cleaning, individual pouching, and Class-B autoclave sterilisation. Dr. Richa is also certified in Basic Life Support (CPR &amp; AED) by the American Heart Association (2025).
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4">
+            <span class="font-serif text-xl font-semibold text-midnight-900">What should I bring to my first consultation?</span>
+            <svg class="faq-chevron w-5 h-5 text-moonlight-gold shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-sm text-slate-600 leading-relaxed">
+              Please bring any recent dental X-rays (OPG/CBCT), a list of current medications (especially blood thinners or diabetes/BP prescriptions), and any prior surgical or pathology reports if available.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-midnight-950 text-moonlight-silver pt-16 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-full bg-midnight-800 border border-moonlight-gold/40 flex items-center justify-center">
+              <svg class="w-4 h-4 text-moonlight-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </div>
+            <div>
+              <div class="font-serif text-xl tracking-[0.22em] text-white font-semibold leading-none">SELENE</div>
+              <div class="text-[10px] uppercase tracking-[0.14em] text-moonlight-silver/70 mt-1">Maxillofacial &amp; Dental Studio</div>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-moonlight-silver/75 leading-relaxed max-w-xs">
+            Specialist Oral &amp; Maxillofacial Surgery, Dental Implantology, and Facial Aesthetics led by Dr. Richa Kumari (MDS, BDS) in Jamshedpur, Jharkhand.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-serif text-lg font-semibold text-white mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#treatments" class="hover:text-moonlight-gold transition-colors">Specialised Treatments</a></li>
+            <li><a href="#doctor" class="hover:text-moonlight-gold transition-colors">Meet Dr. Richa Kumari</a></li>
+            <li><a href="#credentials" class="hover:text-moonlight-gold transition-colors">Credentials &amp; Research</a></li>
+            <li><a href="#gallery" class="hover:text-moonlight-gold transition-colors">Clinic Gallery</a></li>
+            <li><a href="#book" class="hover:text-moonlight-gold transition-colors">Book Consultation</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="font-serif text-lg font-semibold text-white mb-4">Connect</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="tel:+918697036313" class="hover:text-moonlight-gold transition-colors">+91 86970 36313</a></li>
+            <li><a href="mailto:drrichakomfs@gmail.com" class="hover:text-moonlight-gold transition-colors">drrichakomfs@gmail.com</a></li>
+            <li><a href="https://drrichakomfs.in" target="_blank" rel="noopener noreferrer" class="hover:text-moonlight-gold transition-colors">drrichakomfs.in</a></li>
+            <li>Jamshedpur, Jharkhand, India</li>
+            <li>
+              <a href="https://linkedin.com/in/richa-kumari-5480a2428" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-moonlight-gold hover:underline mt-1">
+                LinkedIn Profile &rarr;
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-moonlight-silver/60">
+        <p>&copy; <span id="year"></span> Selene Maxillofacial &amp; Dental Studio (drrichakomfs.in) — Dr. Richa Kumari (MDS, BDS). All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <button type="button" onclick="openPrivacyModal()" class="hover:text-moonlight-gold underline transition-colors">Privacy Notice (DPDP)</button>
+          <span>MSDC Reg. No. A-19825</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+  <a href="https://wa.me/918697036313?text=Hello%20Dr.%20Richa%20Kumari%2C%20I%20would%20like%20to%20book%20a%20consultation%20at%20Selene%20Maxillofacial%20%26%20Dental%20Studio." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-lunar-lg flex items-center justify-center hover:scale-105 transition-transform">
+    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.312-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.281.5-.141.172-.297.375-.422.5-.141.141-.297.297-.125.594.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.312 2.375 1.469.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.5.219.578.344.078.125.078.734-.172 1.438z"/></svg>
+  </a>
+
+  <!-- ==================== CALLBACK CONFIRMATION MODAL ==================== -->
+  <div id="confirmation-modal" class="hidden fixed inset-0 z-50 bg-midnight-950/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-midnight-900 border border-moonlight-gold/40 text-white rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-lunar-lg text-center relative">
+      <div class="w-14 h-14 mx-auto rounded-full bg-moonlight-gold/15 border border-moonlight-gold flex items-center justify-center text-moonlight-gold mb-5">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h3 class="font-serif text-3xl font-semibold text-white mb-2">Request Received</h3>
+      <p class="text-sm text-moonlight-silver/85 leading-relaxed mb-5">
+        Thank you, <span id="modal-name" class="text-white font-semibold"></span>. Your consultation request for <span id="modal-treatment" class="text-moonlight-gold"></span> has been noted.
+      </p>
+      <div class="bg-midnight-800 rounded-2xl p-4 border border-white/10 mb-6 text-xs space-y-1.5">
+        <div class="text-moonlight-silver/70">Reference ID</div>
+        <div id="modal-ref" class="font-mono text-base font-semibold text-moonlight-gold tracking-wider">SEL-0000</div>
+      </div>
+      <button type="button" onclick="closeConfirmationModal()" class="w-full py-3.5 rounded-full bg-moonlight-gold hover:bg-moonlight-goldLight text-midnight-950 font-semibold text-sm transition-all">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== VIDEO GUIDE MODAL ==================== -->
+  <div id="video-modal" class="hidden fixed inset-0 z-50 bg-midnight-950/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-midnight-900 border border-white/15 text-white rounded-3xl max-w-lg w-full p-7 shadow-lunar-lg relative">
+      <button type="button" onclick="closeVideoModal()" aria-label="Close modal" class="absolute top-5 right-5 text-moonlight-silver hover:text-white">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <span class="text-xs uppercase tracking-[0.2em] text-moonlight-gold font-semibold">Media Setup Guide</span>
+      <h3 class="font-serif text-3xl font-semibold text-white mt-1 mb-3">Clinic Walkthrough Video Slot</h3>
+      <p class="text-sm text-moonlight-silver/85 leading-relaxed mb-4">
+        Once your 45–60 second clinic tour or doctor introduction video is ready, you can embed it here in two simple ways:
+      </p>
+      <ul class="space-y-2.5 text-xs sm:text-sm text-moonlight-silver/80 mb-6 list-disc pl-5">
+        <li><strong class="text-white">YouTube Embed (Recommended):</strong> Upload as Unlisted/Public on YouTube and paste the embed <code class="text-moonlight-gold">&lt;iframe&gt;</code> for fast mobile loading.</li>
+        <li><strong class="text-white">Self-Hosted MP4:</strong> Place a compressed <code class="text-moonlight-gold">.mp4</code> file alongside this webpage using an HTML5 <code class="text-moonlight-gold">&lt;video controls&gt;</code> tag.</li>
+      </ul>
+      <button type="button" onclick="closeVideoModal()" class="w-full py-3 rounded-full bg-moonlight-gold text-midnight-950 font-semibold text-sm">
+        Got It
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== PRIVACY NOTICE MODAL (DPDP) ==================== -->
+  <div id="privacy-modal" class="hidden fixed inset-0 z-50 bg-midnight-950/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-midnight-900 border border-white/15 text-white rounded-3xl max-w-lg w-full p-7 shadow-lunar-lg relative">
+      <button type="button" onclick="closePrivacyModal()" aria-label="Close privacy modal" class="absolute top-5 right-5 text-moonlight-silver hover:text-white">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <span class="text-xs uppercase tracking-[0.2em] text-moonlight-gold font-semibold">Patient Data Protection</span>
+      <h3 class="font-serif text-3xl font-semibold text-white mt-1 mb-3">Privacy Notice</h3>
+      <div class="space-y-3 text-xs sm:text-sm text-moonlight-silver/85 leading-relaxed mb-6">
+        <p><strong>Data Collected:</strong> When you submit an appointment request on <strong>drrichakomfs.in</strong>, we collect only your name, phone number, preferred treatment, date/time slot, and optional clinical notes.</p>
+        <p><strong>Purpose:</strong> Your information is used strictly to schedule, confirm, or follow up on your consultation at Selene Maxillofacial &amp; Dental Studio. We never sell or share your personal details for third-party marketing.</p>
+        <p><strong>Withdrawal &amp; Deletion:</strong> You may withdraw consent or request deletion of your enquiry details at any time by emailing <a href="mailto:drrichakomfs@gmail.com" class="text-moonlight-gold underline">drrichakomfs@gmail.com</a>.</p>
+      </div>
+      <button type="button" onclick="closePrivacyModal()" class="w-full py-3 rounded-full bg-moonlight-gold text-midnight-950 font-semibold text-sm">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Set current year in footer
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 2. Generate subtle twinkling starfield in Hero
+      const starfield = document.getElementById('starfield');
+      if (starfield) {
+        const starCount = 42;
+        for (let i = 0; i < starCount; i++) {
+          const star = document.createElement('span');
+          star.className = 'star';
+          const size = Math.random() * 2.2 + 1;
+          star.style.width = `${size}px`;
+          star.style.height = `${size}px`;
+          star.style.top = `${Math.random() * 100}%`;
+          star.style.left = `${Math.random() * 100}%`;
+          star.style.setProperty('--duration', `${(Math.random() * 4 + 3).toFixed(1)}s`);
+          star.style.setProperty('--delay', `${(Math.random() * 4).toFixed(1)}s`);
+          starfield.appendChild(star);
+        }
+      }
+
+      // 3. Mobile Navigation Toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          iconOpen.classList.toggle('hidden', !isHidden);
+          iconClose.classList.toggle('hidden', isHidden);
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+          });
+        });
+      }
+
+      // 4. Treatment Category Filter Tabs
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const treatmentCards = document.querySelectorAll('.treatment-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          filterBtns.forEach(b => {
+            b.classList.remove('bg-midnight-900', 'text-white', 'shadow-sm');
+            b.classList.add('bg-white', 'text-midnight-900', 'border', 'border-slate-200');
+          });
+          btn.classList.add('bg-midnight-900', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-white', 'text-midnight-900', 'border', 'border-slate-200');
+
+          treatmentCards.forEach(card => {
+            const category = card.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 5. Credentials Tab Switcher
+      const credTabs = document.querySelectorAll('.cred-tab');
+      const credPanels = document.querySelectorAll('.cred-panel');
+
+      credTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-tab');
+
+          credTabs.forEach(t => {
+            t.classList.remove('bg-midnight-900', 'text-white', 'shadow-sm', 'font-semibold');
+            t.classList.add('text-slate-600', 'font-medium');
+          });
+          tab.classList.add('bg-midnight-900', 'text-white', 'shadow-sm', 'font-semibold');
+          tab.classList.remove('text-slate-600', 'font-medium');
+
+          credPanels.forEach(panel => {
+            if (panel.id === `tab-${target}`) {
+              panel.classList.remove('hidden');
+            } else {
+              panel.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 6. Interactive Before / After Comparison Slider
+      const baRange = document.getElementById('ba-range');
+      const baBeforeLayer = document.getElementById('ba-before-layer');
+      const baHandle = document.getElementById('ba-handle');
+
+      if (baRange && baBeforeLayer && baHandle) {
+        baRange.addEventListener('input', (e) => {
+          const val = e.target.value;
+          baBeforeLayer.style.width = `${val}%`;
+          baHandle.style.left = `${val}%`;
+        });
+      }
+
+      // 8. FAQ Smooth Accordion
+      document.querySelectorAll('.faq-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const wasOpen = item.classList.contains('open');
+          document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+          if (!wasOpen) item.classList.add('open');
+        });
+      });
+
+      // 9. Booking Form Validation, WhatsApp Redirect & Callback Modal
+      const bookingForm = document.getElementById('booking-form');
+      const whatsappBtn = document.getElementById('btn-whatsapp-book');
+      const formError = document.getElementById('form-error');
+
+      function getFormValues() {
+        return {
+          name: document.getElementById('patient-name').value.trim(),
+          phone: document.getElementById('patient-phone').value.trim(),
+          treatment: document.getElementById('patient-treatment').value,
+          date: document.getElementById('patient-date').value || 'Flexible',
+          slot: document.getElementById('patient-slot').value,
+          notes: document.getElementById('patient-notes').value.trim() || 'None',
+          consent: document.getElementById('dpdp-consent').checked
+        };
+      }
+
+      function validateForm(values) {
+        if (!values.name || !values.phone) {
+          formError.textContent = 'Please enter both your full name and mobile number to continue.';
+          formError.classList.remove('hidden');
+          return false;
+        }
+        if (!values.consent) {
+          formError.textContent = 'Please tick the consent box so we can contact you regarding your appointment.';
+          formError.classList.remove('hidden');
+          return false;
+        }
+        formError.classList.add('hidden');
+        return true;
+      }
+
+      if (whatsappBtn) {
+        whatsappBtn.addEventListener('click', () => {
+          const v = getFormValues();
+          if (!validateForm(v)) return;
+          const message = `Hello Dr. Richa Kumari,%0A%0AI would like to book a consultation at *Selene Maxillofacial %26 Dental Studio, Jamshedpur*.%0A%0A*Name:* ${encodeURIComponent(v.name)}%0A*Mobile:* ${encodeURIComponent(v.phone)}%0A*Treatment:* ${encodeURIComponent(v.treatment)}%0A*Preferred Date:* ${encodeURIComponent(v.date)}%0A*Time Slot:* ${encodeURIComponent(v.slot)}%0A*Notes:* ${encodeURIComponent(v.notes)}`;
+          window.open(`https://wa.me/918697036313?text=${message}`, '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      if (bookingForm) {
+        bookingForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const v = getFormValues();
+          if (!validateForm(v)) return;
+
+          const refId = 'SEL-' + Math.floor(1000 + Math.random() * 9000);
+          document.getElementById('modal-name').textContent = v.name;
+          document.getElementById('modal-treatment').textContent = v.treatment;
+          document.getElementById('modal-ref').textContent = refId;
+          document.getElementById('confirmation-modal').classList.remove('hidden');
+          bookingForm.reset();
+        });
+      }
+    });
+
+    // Helper: Auto-select treatment and scroll smoothly to booking form
+    function selectTreatmentAndScroll(treatmentName) {
+      const select = document.getElementById('patient-treatment');
+      if (select) {
+        select.value = treatmentName;
+      }
+      const bookSection = document.getElementById('book');
+      if (bookSection) {
+        bookSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function closeConfirmationModal() {
+      document.getElementById('confirmation-modal').classList.add('hidden');
+    }
+
+    function openVideoModal() {
+      document.getElementById('video-modal').classList.remove('hidden');
+    }
+
+    function closeVideoModal() {
+      document.getElementById('video-modal').classList.add('hidden');
+    }
+
+    function openPrivacyModal() {
+      document.getElementById('privacy-modal').classList.remove('hidden');
+    }
+
+    function closePrivacyModal() {
+      document.getElementById('privacy-modal').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
